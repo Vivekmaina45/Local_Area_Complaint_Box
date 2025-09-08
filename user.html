@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User - Local Area Complaint</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <h2>👤 User Panel - Submit Complaint</h2>
+    <div>
+      <span id="userEmailLabel" class="muted small"></span>
+      <a href="index.html" class="logout-btn">Logout</a>
+    </div>
+  </header>
+
+  <section id="form" class="page-section">
+    <form id="complaintForm" class="card form-card" novalidate>
+      <h1>Submit a Complaint</h1>
+
+      <label>Name*</label>
+      <input type="text" name="name" required />
+
+      <label>Mobile*</label>
+      <input type="text" name="mobile" required />
+
+      <label>Address / Area*</label>
+      <input type="text" name="location" required />
+
+      <label>Category*</label>
+      <select name="category" required>
+        <option value="Water Supply">Water Supply</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Roads">Road Damage</option>
+        <option value="Garbage">Garbage</option>
+        <option value="Street Light">Street Light</option>
+        <option value="Noise">Noise Pollution</option>
+        <option value="Construction">Illegal Construction</option>
+        <option value="Safety">Local Safety</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <label>Description*</label>
+      <textarea name="description" required></textarea>
+
+      <button type="submit" class="btn">Submit</button>
+      <p id="formMsg" class="error"></p>
+    </form>
+  </section>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+</body>
+</html>

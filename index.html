@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Area Complaint Box - Login</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <h1>Welcome back 👋</h1>
+      <p>Sign in to access the Local Area Complaint Box. Use your email to sign in or create an account.</p>
+    </section>
+
+    <aside class="card">
+      <div class="brand">
+        <div class="logo">CB</div>
+        <div>
+          <h2>Login</h2>
+          <p class="muted">Enter your credentials</p>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="you@example.com" />
+        </div>
+
+        <div>
+          <label for="password">Password</label>
+          <div class="field">
+            <input id="password" type="password" required placeholder="Enter password" />
+            <button class="show-pass" type="button" onclick="togglePassword('password')">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="loginBtn">Sign In</button>
+        <p id="loginMsg" class="error"></p>
+
+        <div class="divider" role="separator"></div>
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="secondary" onclick="showSignup()">Create account</button>
+          <button type="button" class="secondary" onclick="fillDemo()">Use demo</button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Signup modal (simple) -->
+  <div id="signupModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Create account</h3>
+      <form id="signupForm" novalidate>
+        <label for="suEmail">Email</label>
+        <input id="suEmail" type="email" required placeholder="you@example.com" />
+
+        <label for="suPassword">Password</label>
+        <input id="suPassword" type="password" required placeholder="Min 6 characters" />
+
+        <label for="suRole">Role</label>
+        <select id="suRole" required>
+          <option value="user">User (Citizen)</option>
+          <option value="officer">Officer (Govt)</option>
+        </select>
+
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="submit" class="btn">Create</button>
+          <button type="button" class="secondary" onclick="hideSignup()">Cancel</button>
+        </div>
+        <p id="signupMsg" class="error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script>
+    // small helpers needed early
+    function togglePassword(id){
+      const p = document.getElementById(id);
+      p.type = p.type === 'password' ? 'text' : 'password';
+    }
+    function showSignup(){ document.getElementById('signupModal').setAttribute('aria-hidden','false'); document.getElementById('signupModal').style.display='flex'; }
+    function hideSignup(){ document.getElementById('signupModal').setAttribute('aria-hidden','true'); document.getElementById('signupModal').style.display='none'; }
+    function fillDemo(){
+      document.getElementById('email').value = 'user1@example.com';
+      document.getElementById('password').value = '1234';
+      showToast('Demo credentials filled — click Sign In');
+    }
+  </script>
+</body>
+</html>

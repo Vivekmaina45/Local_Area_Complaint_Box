@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Officer Dashboard - Complaints</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <h2>👮 Officer Panel - View Complaints</h2>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <input id="searchInput" class="search" placeholder="Search by name/location/category" />
+      <select id="filterCategory" class="select-small">
+        <option value="">All categories</option>
+        <option>Water Supply</option>
+        <option>Electricity</option>
+        <option>Roads</option>
+        <option>Garbage</option>
+        <option>Street Light</option>
+        <option>Noise</option>
+        <option>Construction</option>
+        <option>Safety</option>
+        <option>Others</option>
+      </select>
+      <button id="exportAllBtn" class="btn small">Export all to PDF</button>
+      <a href="index.html" class="logout-btn">Logout</a>
+    </div>
+  </header>
+
+  <section class="officer-section page-section">
+    <div class="card">
+      <table id="complaintsTable">
+        <thead>
+          <tr><th>Name</th><th>Mobile</th><th>Area</th><th>Category</th><th>Description</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="pagination" class="pagination"></div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+</body>
+</html>
